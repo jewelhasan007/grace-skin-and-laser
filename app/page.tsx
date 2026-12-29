@@ -896,10 +896,10 @@ export default function Home() {
             </p>
           </div>
         </div>
-        <div className="footer-bottom">
+        {/* <div className="footer-bottom">
           <span>Sample design — not the official site.</span>
           <span>Photos from Dr. Syeda Maria Adnin&apos;s and the clinic&apos;s Instagram for this private sample — to confirm or replace before launch.</span>
-        </div>
+        </div> */}
       </footer>
 
       <a
