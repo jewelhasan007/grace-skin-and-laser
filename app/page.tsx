@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import "./nav-footer.css";
 
 const PHONE_DISPLAY = "01335 990044";
 const PHONE_LINK = "tel:+8801335990044";
@@ -29,6 +30,30 @@ function PhoneIcon({ size = 18 }: { size?: number }) {
     </svg>
   );
 }
+
+function InstagramIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function FacebookIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.3c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.4H7.6V14h2.7v8h3.2z" />
+    </svg>
+  );
+}
+
+const socialLinks = [
+  { href: IG_CLINIC, label: "Grace on Instagram", Icon: InstagramIcon },
+  { href: FACEBOOK, label: "Grace on Facebook", Icon: FacebookIcon },
+  { href: WHATSAPP, label: "Grace on WhatsApp", Icon: WhatsAppIcon },
+];
 
 const trustItems = [
   { big: "5 years", label: "Clinical experience in dermatology & aesthetic medicine" },
@@ -200,6 +225,7 @@ export default function Home() {
   const [slideIndex, setSlideIndex] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
   const scrollRaf = useRef(0);
+  const [activeSection, setActiveSection] = useState("");
 
   const goToSlide = (i: number) => {
     const track = trackRef.current;
@@ -246,6 +272,25 @@ export default function Home() {
     return () => io.disconnect();
   }, []);
 
+  // Highlight the menu item for the section currently on screen.
+  useEffect(() => {
+    const onScroll = () => {
+      let current = "";
+      document.querySelectorAll<HTMLElement>("section[id]").forEach((section) => {
+        if (section.getBoundingClientRect().top <= window.innerHeight * 0.35) current = section.id;
+      });
+      // The five-slide story belongs to "Dr. Maria".
+      setActiveSection(current === "story" ? "doctor" : current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
   const navLinks = [
     ["Treatments", "#treatments"],
     ["Find your concern", "#concerns"],
@@ -273,7 +318,7 @@ export default function Home() {
         </a>
         <nav className="nav-links" aria-label="Main navigation">
           {navLinks.map(([label, href]) => (
-            <a key={href} href={href}>{label}</a>
+            <a key={href} href={href} aria-current={href === `#${activeSection}` ? "location" : undefined}>{label}</a>
           ))}
         </nav>
         <div className="nav-actions">
@@ -297,7 +342,7 @@ export default function Home() {
       {menuOpen && (
         <nav className="mobile-menu" aria-label="Mobile navigation">
           {navLinks.map(([label, href]) => (
-            <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
+            <a key={href} href={href} aria-current={href === `#${activeSection}` ? "location" : undefined} onClick={() => setMenuOpen(false)}>{label}</a>
           ))}
           <a href="#booking" onClick={() => setMenuOpen(false)}>Book a consultation</a>
           <a href={PHONE_LINK}>Call {PHONE_DISPLAY}</a>
@@ -814,6 +859,13 @@ export default function Home() {
               <span className="brand-text">GRACE<small>SKIN &amp; LASER</small></span>
             </a>
             <p>Doctor-led skin, hair and laser care in Gulshan 2, Dhaka — founded and led by Dr. Syeda Maria Adnin, consultant dermatologist.</p>
+            <div className="social-links">
+              {socialLinks.map(({ href, label, Icon }) => (
+                <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} title={label}>
+                  <Icon />
+                </a>
+              ))}
+            </div>
           </div>
           <div>
             <h4>Visit</h4>

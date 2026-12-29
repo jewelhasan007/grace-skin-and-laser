@@ -1,0 +1,132 @@
+/* Navbar and footer styling. No new colours or fonts: everything follows currentColor. */
+
+/* Desktop menu: soft pill bar with a growing underline */
+.nav .nav-links {
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.nav .nav-links a {
+  position: relative;
+  padding: 8px 11px;
+  border: 0;
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .25s ease;
+}
+/* Underline matches the text width. width, margin and transform are reset
+   so an older underline rule cannot shift it. */
+.nav .nav-links a::after {
+  content: "";
+  position: absolute;
+  top: auto;
+  left: 11px;
+  right: 11px;
+  bottom: 3px;
+  width: auto;
+  height: 2px;
+  margin: 0;
+  border-radius: 2px;
+  background: var(--teal-bright);
+  transform: scaleX(0);
+  transition: transform .25s ease;
+}
+.nav .nav-links a:hover,
+.nav .nav-links a:focus-visible {
+  background: var(--mint);
+}
+.nav .nav-links a:hover::after,
+.nav .nav-links a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Mobile menu: divided rows with an arrow */
+.mobile-menu {
+  animation: menu-drop .25s ease both;
+}
+.mobile-menu a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 4px;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  transition: padding .2s ease;
+}
+.mobile-menu a::after {
+  content: "→";
+  opacity: .45;
+}
+.mobile-menu a:last-child {
+  border-bottom: 0;
+}
+.mobile-menu a:hover,
+.mobile-menu a:focus-visible {
+  padding-left: 10px;
+}
+@keyframes menu-drop {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Footer social logos */
+.footer .social-links {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+.footer .social-links a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 50%;
+  color: inherit;
+  transition: background-color .25s ease, transform .25s ease;
+}
+.footer .social-links a:hover,
+.footer .social-links a:focus-visible {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav .nav-links a, .nav .nav-links a::after,
+  .mobile-menu, .mobile-menu a, .footer .social-links a {
+    animation: none;
+    transition: none;
+  }
+}
+
+
+/* Active section: teal text, mint background, teal line underneath */
+.nav .nav-links a[aria-current="location"],
+.mobile-menu a[aria-current="location"] {
+  color: var(--teal);
+  background: var(--mint);
+}
+.nav .nav-links a[aria-current="location"]::after {
+  transform: scaleX(1);
+}
+.mobile-menu a[aria-current="location"] {
+  padding-left: 10px;
+  border-bottom: 2px solid var(--teal-bright);
+}
+
+/* The links hide at 1180px, so show the menu button from the same width */
+@media (max-width: 1180px) {
+  .menu-btn { display: flex; margin-left: .4rem; }
+}
+
+/* Smaller laptops: tighter spacing so the header stays on one line */
+@media (min-width: 1181px) and (max-width: 1439px) {
+  .nav { gap: 1rem; padding-left: 1.2rem; padding-right: 1.2rem; }
+  .nav .nav-links { gap: 0; padding: 3px; }
+  .nav .nav-links a { padding: 8px 7px; font-size: .85rem; }
+  .nav .nav-links a::after { left: 7px; right: 7px; }
+  .nav .nav-phone { width: 48px; height: 48px; justify-content: center; padding: 0; border-radius: 50%; background: var(--mint); }
+  .nav .nav-phone span { display: none; }
+}
