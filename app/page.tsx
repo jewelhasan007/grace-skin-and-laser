@@ -55,6 +55,15 @@ const socialLinks = [
   { href: WHATSAPP, label: "Grace on WhatsApp", Icon: WhatsAppIcon },
 ];
 
+// Hero photos, shown one after another. Swap the paths to use other images.
+const heroImages = [
+  "/heros/hero-001.jpg",
+  "/heros/hero-002.jpg",
+  "/heros/hero-003.jpg",
+  "/heros/hero-004.jpg",
+];
+const HERO_DELAY = 5000; // milliseconds each photo stays on screen
+
 const trustItems = [
   { big: "5 years", label: "Clinical experience in dermatology & aesthetic medicine" },
   { big: "King's College", label: "MSc in Clinical Dermatology, London" },
@@ -225,6 +234,16 @@ export default function Home() {
   const [slideIndex, setSlideIndex] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
   const scrollRaf = useRef(0);
+  const [heroIndex, setHeroIndex] = useState(0);
+
+  useEffect(() => {
+    // Load all photos up front so there is no blank flash when they change.
+    heroImages.forEach((src) => {
+      new Image().src = src;
+    });
+    const timer = window.setInterval(() => setHeroIndex((i) => (i + 1) % heroImages.length), HERO_DELAY);
+    return () => window.clearInterval(timer);
+  }, []);
   const [activeSection, setActiveSection] = useState("");
 
   const goToSlide = (i: number) => {
@@ -352,8 +371,9 @@ export default function Home() {
 
       <section className="hero" id="top">
         <img
-          className="hero-bg"
-          src="/images/hero-maria.jpg"
+          key={heroIndex}
+          className="hero-bg hero-fade"
+          src={heroImages[heroIndex]}
           alt="Dr. Syeda Maria Adnin, dermatologist and founder of Grace Skin and Laser"
         />
         <div className="hero-scrim" aria-hidden="true" />

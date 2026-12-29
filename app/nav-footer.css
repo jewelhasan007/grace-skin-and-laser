@@ -130,3 +130,12 @@
   .nav .nav-phone { width: 48px; height: 48px; justify-content: center; padding: 0; border-radius: 50%; background: var(--mint); }
   .nav .nav-phone span { display: none; }
 }
+
+/* Hero photo: fades in each time it changes */
+.hero .hero-fade {
+  animation: hero-fade-in 1.2s ease both;
+}
+@keyframes hero-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
